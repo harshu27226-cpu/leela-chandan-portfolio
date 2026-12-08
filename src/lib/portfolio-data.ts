@@ -1,7 +1,7 @@
 // Central place to edit personal details.
 export const profile = {
   name: "Sidagam Leela Chandana",
-  role: "AI Development Intern | Python | JavaScript | AI",
+  role: "AI Development Intern | Python | JavaScript | Web Development | AI",
   tagline: "B.Tech Student | Computer Science and Engineering (AI)",
   rotatingRoles: [
     "AI Development Intern",

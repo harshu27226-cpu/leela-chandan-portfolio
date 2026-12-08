@@ -155,7 +155,7 @@ export function About() {
               </div>
               <div>
                 <p className="font-display text-lg">{profile.name}</p>
-                <p className="text-sm text-muted-foreground">AI Development Intern | Python | JavaScript | AI</p>
+                <p className="text-sm text-muted-foreground">{profile.role}</p>
               </div>
             </div>
             <ul className="mt-7 space-y-3">
