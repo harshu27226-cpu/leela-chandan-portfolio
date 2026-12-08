@@ -85,8 +85,8 @@ export function Hero() {
               View Projects <ArrowRight size={16} />
             </a>
             <a
-              href="/resume.pdf"
-              download
+              href="/Sidagam_Leela_Chandana_Resume.pdf"
+              download="Sidagam_Leela_Chandana_Resume.pdf"
               className="glass inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-colors hover:border-ring hover:text-accent"
             >
               <Download size={16} /> Download Resume

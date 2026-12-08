@@ -80,7 +80,7 @@ export const skillGroups = [
 
 export const projects = [
   {
-    title: "BloodBridge",
+    title: "BloodBridge — Smart Blood Supply Platform (MedTech)",
     description:
       "A MedTech web app that predicts blood shortages, matches donors and redistributes blood between blood banks, with an AI blood assistant and accident emergency mode. Built by Team Innoventure at HackHERS 2.0.",
     tags: ["React.js", "JavaScript", "HTML/JSX", "CSS", "Vite", "Node.js", "LocalStorage"],
@@ -101,9 +101,9 @@ export const projects = [
     status: "Academic project",
   },
   {
-    title: "Aluminium Awareness",
+    title: "Aluminium Awareness: Protect Health and Environment",
     description:
-      "Surveyed households using Google Forms, grouped them into High, Medium and Low aluminium usage and sent personalized awareness emails. Built a responsive website on health risks, environmental impact and safe alternatives.",
+      "Surveyed households using Google Forms, grouped them into High, Medium and Low aluminium usage and sent personalized awareness emails. Built a responsive website using HTML, CSS and JavaScript on health risks, environmental impact and safe alternatives.",
     tags: ["HTML", "CSS", "JavaScript", "Google Forms"],
     status: "Academic project",
   },
