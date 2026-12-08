@@ -25,7 +25,15 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { ParticleField, Reveal, TypingText } from "./effects";
-import { certifications, education, profile, projects, skillGroups, stats } from "@/lib/portfolio-data";
+import {
+  certifications,
+  education,
+  hackathons,
+  profile,
+  projects,
+  skillGroups,
+  stats,
+} from "@/lib/portfolio-data";
 
 function SectionHeading({ eyebrow, title }: { eyebrow: string; title?: string }) {
   return (
@@ -46,8 +54,8 @@ export function Hero() {
       <div className="relative mx-auto max-w-5xl px-5 text-center">
         <Reveal>
           <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs text-muted-foreground">
-            <Sparkles size={13} className="text-accent" /> Open to internships & learning
-            opportunities
+            <Sparkles size={13} className="text-accent" /> Seeking an AI-Based Development
+            internship
           </span>
         </Reveal>
         <Reveal delay={80}>
@@ -71,10 +79,10 @@ export function Hero() {
         <Reveal delay={320}>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
             <a
-              href="#skills"
+              href="#projects"
               className="neon-glow inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:scale-105"
             >
-              View Skills <ArrowRight size={16} />
+              View Projects <ArrowRight size={16} />
             </a>
             <a
               href="/resume.pdf"
@@ -119,7 +127,7 @@ export function About() {
               {[
                 { label: "Degree", value: "B.Tech CSE (AI)" },
                 { label: "Location", value: "Visakhapatnam" },
-                { label: "Focus", value: "Exploring & Learning" },
+                { label: "Focus", value: "AI & Web Development" },
               ].map((b) => (
                 <div key={b.label} className="rounded-xl border border-border p-4">
                   <p className="text-xs tracking-widest text-muted-foreground">
@@ -147,7 +155,7 @@ export function About() {
               </div>
               <div>
                 <p className="font-display text-lg">{profile.name}</p>
-                <p className="text-sm text-muted-foreground">Computer Science (AI) Student | AI Enthusiast</p>
+                <p className="text-sm text-muted-foreground">AI Development Intern | Python | JavaScript | AI</p>
               </div>
             </div>
             <ul className="mt-7 space-y-3">
@@ -186,9 +194,6 @@ export function Skills() {
                     className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary/50 px-3.5 py-1.5 text-sm transition-colors hover:border-ring hover:text-accent"
                   >
                     {item.name}
-                    <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[10px] tracking-wider text-accent">
-                      {item.level.toUpperCase()}
-                    </span>
                   </span>
                 ))}
               </div>
@@ -201,69 +206,76 @@ export function Skills() {
 }
 
 export function Projects() {
-  const placeholders = [
-    { icon: Rocket, label: "Future Project", note: "Ideas in the works" },
-    { icon: Hammer, label: "Currently Learning", note: "Building core skills" },
-    { icon: Sparkles, label: "Coming Soon", note: "Watch this space" },
-  ];
-
   return (
     <section id="projects" className="mx-auto max-w-6xl px-5 py-24">
-      <SectionHeading eyebrow="Projects & Learning" title="What I'm building toward" />
-      <Reveal>
-        <div className="glass neon-glow mx-auto max-w-3xl rounded-2xl p-8 text-center">
-          <Hammer size={24} className="mx-auto text-accent" />
-          <h3 className="mt-4 font-display text-xl">Projects Coming Soon</h3>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-            Currently strengthening my development skills and working toward building
-            real-world applications. This section will be updated with projects as I build
-            and deploy them.
-          </p>
-        </div>
-      </Reveal>
-
-      {projects.length > 0 && (
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {projects.map((p, i) => (
-            <Reveal key={p.title} delay={i * 100}>
-              <div className="glass card-3d rounded-2xl p-7">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/15">
-                    <Rocket size={20} className="text-accent" />
-                  </div>
-                  <span className="rounded-full border border-accent/30 px-2.5 py-0.5 text-[10px] tracking-wider text-accent">
-                    {p.status.toUpperCase()}
-                  </span>
+      <SectionHeading eyebrow="Projects" title="What I've built" />
+      <div className="grid gap-6 md:grid-cols-2">
+        {projects.map((p, i) => (
+          <Reveal key={p.title} delay={i * 100}>
+            <div className="glass card-3d h-full rounded-2xl p-7">
+              <div className="flex items-start justify-between gap-4">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-primary/15">
+                  <Rocket size={20} className="text-accent" />
                 </div>
-                <h3 className="mt-5 font-display text-lg">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {p.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {p.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] text-primary"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <span className="rounded-full border border-accent/30 px-2.5 py-0.5 text-[10px] tracking-wider text-accent">
+                  {p.status.toUpperCase()}
+                </span>
+              </div>
+              <h3 className="mt-5 font-display text-lg">{p.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {p.description}
+              </p>
+              {"link" in p && p.link && (
+                <a
+                  href={p.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
+                >
+                  Live link <ArrowRight size={14} />
+                </a>
+              )}
+              <div className="mt-4 flex flex-wrap gap-2">
+                {p.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-primary/10 px-2.5 py-1 text-[10px] text-primary"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Hackathon() {
+  return (
+    <section id="hackathon" className="mx-auto max-w-4xl px-5 py-24">
+      <SectionHeading eyebrow="Hackathon" title="Building under pressure" />
+      <div className="grid gap-6">
+        {hackathons.map((h, i) => (
+          <Reveal key={h.title} delay={i * 100}>
+            <div className="glass card-3d relative overflow-hidden rounded-2xl p-7">
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-accent to-primary" />
+              <div className="flex items-start gap-4">
+                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/15">
+                  <Users size={22} className="text-accent" />
+                </div>
+                <div>
+                  <h3 className="font-display text-base leading-snug">
+                    {h.title} · {h.detail}
+                  </h3>
+                  <p className="mt-2 text-sm text-muted-foreground">{h.organizer}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-foreground/90">
+                    {h.description}
+                  </p>
                 </div>
               </div>
-            </Reveal>
-          ))}
-        </div>
-      )}
-
-      <div className="mt-10 grid gap-6 sm:grid-cols-3">
-        {placeholders.map((p, i) => (
-          <Reveal key={p.label} delay={i * 90}>
-            <div className="glass card-3d rounded-2xl p-6 text-center">
-              <p.icon size={20} className="mx-auto text-primary/70" />
-              <p className="mt-3 font-display text-sm tracking-widest text-accent">
-                {p.label.toUpperCase()}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">{p.note}</p>
             </div>
           </Reveal>
         ))}
@@ -503,7 +515,7 @@ export function Footer() {
         </a>
       </div>
       <p className="mt-4 text-sm text-muted-foreground">
-        © 2028 {profile.name}. Built with passion and code.
+        © 2026 {profile.name}. Built with passion and code.
       </p>
     </footer>
   );

@@ -8,15 +8,16 @@ import {
   Education,
   Footer,
   Goals,
+  Hackathon,
   Hero,
   Projects,
   Skills,
 } from "@/components/portfolio/sections";
 import { profile } from "@/lib/portfolio-data";
 
-const title = `${profile.name} — Computer Science (AI) Student & AI Enthusiast`;
+const title = `${profile.name} — AI Development Intern | B.Tech (AI) Student`;
 const description =
-  "Portfolio of Sidagam Leela Chandana, B.Tech CSE (AI) student and AI enthusiast skilled in Python, C, HTML, Data Structures and DBMS. Building the future with code.";
+  "Portfolio of Sidagam Leela Chandana, B.Tech (AI) student building AI and web projects with Python, JavaScript, React.js, Flask and TensorFlow, including BloodBridge from HackHERS 2.0.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,6 +42,7 @@ function Index() {
         <About />
         <Skills />
         <Projects />
+        <Hackathon />
         <Education />
         <Certifications />
         <Goals />
